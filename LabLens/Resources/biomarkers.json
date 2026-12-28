@@ -1,0 +1,941 @@
+[
+  {
+    "id": "hemoglobin",
+    "name": "Hemoglobin",
+    "shortName": "Hgb",
+    "aliases": ["hgb", "hb", "hemoglobin", "haemoglobin"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "g/dL",
+    "siUnit": "g/L",
+    "siConversionFactor": 10.0,
+    "rangeGeneral": { "low": 12.0, "high": 17.5 },
+    "rangeMale": { "low": 13.5, "high": 17.5 },
+    "rangeFemale": { "low": 12.0, "high": 15.5 },
+    "plainSummary": "Hemoglobin is the iron-rich protein inside red blood cells that carries oxygen from your lungs to the rest of your body.",
+    "whyTested": "Part of a standard Complete Blood Count (CBC) to check for anemia, dehydration, fatigue causes, or blood loss.",
+    "lowNotes": "Low hemoglobin can indicate anemia, iron/B12/folate deficiency, chronic inflammation, or blood loss. Always interpreted alongside MCV and ferritin.",
+    "highNotes": "Higher values can occur with dehydration, smoking, living at high altitude, or conditions that raise red blood cell production.",
+    "questionsForDoctor": [
+      "Do my red blood cell indices (MCV, ferritin) point to a specific cause?",
+      "Should I recheck this after addressing hydration or iron intake?"
+    ],
+    "citations": [
+      {
+        "id": "hgb-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Hemoglobin Test",
+        "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "hematocrit",
+    "name": "Hematocrit",
+    "shortName": "Hct",
+    "aliases": ["hct", "hematocrit", "haematocrit", "pcv"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "%",
+    "siUnit": "L/L",
+    "siConversionFactor": 0.01,
+    "rangeGeneral": { "low": 36.0, "high": 50.0 },
+    "rangeMale": { "low": 41.0, "high": 50.0 },
+    "rangeFemale": { "low": 36.0, "high": 44.0 },
+    "plainSummary": "Hematocrit measures the percentage of your blood volume made up of red blood cells.",
+    "whyTested": "Evaluated with hemoglobin to assess oxygen-carrying capacity, anemia, and hydration status.",
+    "lowNotes": "Low hematocrit commonly parallels low hemoglobin and may reflect anemia or fluid overload.",
+    "highNotes": "High hematocrit is frequently caused by mild dehydration or prolonged low oxygen exposure.",
+    "questionsForDoctor": [
+      "How does my hematocrit compare with my hemoglobin and hydration status?"
+    ],
+    "citations": [
+      {
+        "id": "hct-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Hematocrit Test",
+        "url": "https://medlineplus.gov/lab-tests/hematocrit-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "wbc",
+    "name": "White Blood Cell Count",
+    "shortName": "WBC",
+    "aliases": ["wbc", "white blood cell", "white blood cells", "leukocytes", "wbc count"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "K/uL",
+    "siUnit": "10^9/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 4.0, "high": 11.0 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "White blood cells are your immune system's primary defenders against infections and inflammation.",
+    "whyTested": "Helps detect acute or chronic infections, inflammation, immune conditions, or medication effects.",
+    "lowNotes": "Slightly low WBC can follow viral illnesses, stress, certain medications, or normal individual variation.",
+    "highNotes": "Elevated WBC often reflects an active infection, inflammation, physical stress, smoking, or steroid use.",
+    "questionsForDoctor": [
+      "Does the WBC differential show which cell type is elevated or low?",
+      "Could a recent illness or medication explain this change?"
+    ],
+    "citations": [
+      {
+        "id": "wbc-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "White Blood Count (WBC)",
+        "url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "rbc",
+    "name": "Red Blood Cell Count",
+    "shortName": "RBC",
+    "aliases": ["rbc", "red blood cell", "red blood cells", "erythrocytes", "rbc count"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "M/uL",
+    "siUnit": "10^12/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 4.2, "high": 5.9 },
+    "rangeMale": { "low": 4.5, "high": 5.9 },
+    "rangeFemale": { "low": 4.1, "high": 5.1 },
+    "plainSummary": "Counts how many red blood cells are circulating in a small volume of blood.",
+    "whyTested": "Interpreted alongside hemoglobin, hematocrit, and MCV to characterize types of anemia.",
+    "lowNotes": "Low RBC count may reflect anemia, nutritional deficiency, kidney disease, or blood loss.",
+    "highNotes": "Higher RBC count can result from dehydration, high altitude, smoking, or sleep apnea.",
+    "questionsForDoctor": [
+      "How does my RBC count fit with my hemoglobin and MCV?"
+    ],
+    "citations": [
+      {
+        "id": "rbc-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Red Blood Cell (RBC) Count",
+        "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/"
+      }
+    ],
+    "decimalPlaces": 2
+  },
+  {
+    "id": "platelets",
+    "name": "Platelets",
+    "shortName": "PLT",
+    "aliases": ["plt", "platelets", "platelet count", "thrombocytes"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "K/uL",
+    "siUnit": "10^9/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 150, "high": 450 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Platelets are tiny cell fragments that clump together to stop bleeding and help wounds heal.",
+    "whyTested": "Evaluates clotting ability, easy bruising, bleeding, or reactions to medications.",
+    "lowNotes": "Low platelets (thrombocytopenia) can occur after viral infections, with certain medicines, vitamin deficiencies, or liver conditions.",
+    "highNotes": "High platelets (thrombocytosis) are commonly reactive—triggered by inflammation, infection, or iron deficiency.",
+    "questionsForDoctor": [
+      "Is this platelet level a temporary reaction or something to monitor over time?"
+    ],
+    "citations": [
+      {
+        "id": "plt-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Platelet Tests",
+        "url": "https://medlineplus.gov/lab-tests/platelet-tests/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "mcv",
+    "name": "Mean Corpuscular Volume",
+    "shortName": "MCV",
+    "aliases": ["mcv", "mean corpuscular volume"],
+    "category": "Complete Blood Count",
+    "conventionalUnit": "fL",
+    "siUnit": "fL",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 80, "high": 100 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "MCV reflects the average size of your red blood cells.",
+    "whyTested": "Helps narrow down the cause of anemia by distinguishing smaller-than-average vs. larger-than-average cells.",
+    "lowNotes": "Low MCV (microcytic) is most commonly linked to iron deficiency or inherited traits such as thalassemia.",
+    "highNotes": "High MCV (macrocytic) can be linked to vitamin B12 or folate deficiency, alcohol use, hypothyroidism, or certain medications.",
+    "questionsForDoctor": [
+      "Should we check iron studies, vitamin B12, or folate based on this MCV?"
+    ],
+    "citations": [
+      {
+        "id": "mcv-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "MCV (Mean Corpuscular Volume)",
+        "url": "https://medlineplus.gov/lab-tests/mcv-mean-corpuscular-volume/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "total_cholesterol",
+    "name": "Total Cholesterol",
+    "shortName": "Total Chol",
+    "aliases": ["total cholesterol", "cholesterol, total", "cholesterol total", "chol"],
+    "category": "Lipid Panel",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.02586,
+    "rangeGeneral": { "low": null, "high": 200, "optimalHigh": 199 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Total cholesterol sums LDL, HDL, and a fraction of triglycerides circulating in your blood.",
+    "whyTested": "Used alongside LDL, HDL, and overall risk factors to estimate long-term cardiovascular risk.",
+    "lowNotes": "There is generally no clinical issue with lower total cholesterol unless caused by malnutrition or severe illness.",
+    "highNotes": "Values of 200–239 mg/dL are typically considered borderline high; 240+ mg/dL is high, though LDL and HDL ratios matter more than the total alone.",
+    "questionsForDoctor": [
+      "What is my overall 10-year cardiovascular risk considering LDL, HDL, and blood pressure?"
+    ],
+    "citations": [
+      {
+        "id": "chol-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Cholesterol Levels",
+        "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "ldl",
+    "name": "LDL Cholesterol",
+    "shortName": "LDL",
+    "aliases": ["ldl", "ldl-c", "ldl cholesterol", "low density lipoprotein", "ldl chol"],
+    "category": "Lipid Panel",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.02586,
+    "rangeGeneral": { "low": null, "high": 100, "optimalHigh": 99 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "LDL carries cholesterol through the bloodstream; higher levels over time can contribute to plaque buildup in arteries.",
+    "whyTested": "One of the main modifiable markers for assessing and reducing heart disease and stroke risk.",
+    "lowNotes": "Very low LDL is usually only expected with lipid-lowering therapy and is rarely harmful on its own.",
+    "highNotes": "General adult target is often <100 mg/dL (lower if you have diabetes or heart disease), while 100–129 is near-optimal and 130+ is elevated.",
+    "questionsForDoctor": [
+      "What personal LDL target makes the most sense for my risk profile?",
+      "How much impact could diet, fiber, and exercise have before considering medication?"
+    ],
+    "citations": [
+      {
+        "id": "ldl-1",
+        "source": "AHA / MedlinePlus",
+        "title": "Cholesterol Levels & LDL Targets",
+        "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "hdl",
+    "name": "HDL Cholesterol",
+    "shortName": "HDL",
+    "aliases": ["hdl", "hdl-c", "hdl cholesterol", "high density lipoprotein", "hdl chol"],
+    "category": "Lipid Panel",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.02586,
+    "rangeGeneral": { "low": 40, "high": null, "optimalLow": 60 },
+    "rangeMale": { "low": 40, "high": null, "optimalLow": 60 },
+    "rangeFemale": { "low": 50, "high": null, "optimalLow": 60 },
+    "plainSummary": "HDL helps transport excess cholesterol back to the liver to be cleared from the body.",
+    "whyTested": "Higher HDL is generally associated with lower cardiovascular risk, though it is interpreted alongside LDL and triglycerides.",
+    "lowNotes": "Low HDL (<40 mg/dL men, <50 mg/dL women) can be associated with smoking, low physical activity, or insulin resistance.",
+    "highNotes": "HDL above 60 mg/dL is generally viewed favorably in routine screening.",
+    "questionsForDoctor": [
+      "Would regular aerobic exercise help raise my HDL and improve my triglycerides?"
+    ],
+    "citations": [
+      {
+        "id": "hdl-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Cholesterol Levels",
+        "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "triglycerides",
+    "name": "Triglycerides",
+    "shortName": "TG",
+    "aliases": ["triglycerides", "trig", "tg", "trigs"],
+    "category": "Lipid Panel",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.01129,
+    "rangeGeneral": { "low": null, "high": 150, "optimalHigh": 149 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Triglycerides are a type of fat your body uses for energy storage and are strongly influenced by recent meals, sugars, and alcohol.",
+    "whyTested": "Evaluated with cholesterol as part of metabolic and cardiovascular risk screening.",
+    "lowNotes": "Low triglycerides are usually not concerning unless accompanied by malnutrition or hyperthyroidism.",
+    "highNotes": "Values of 150–199 mg/dL are borderline high. Recent eating (non-fasting sample), refined carbs, alcohol, and insulin resistance often raise triglycerides.",
+    "questionsForDoctor": [
+      "Was this sample fasting, and should we recheck after a 9–12 hour fast?",
+      "Could cutting added sugars or alcohol lower this number?"
+    ],
+    "citations": [
+      {
+        "id": "tg-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Triglycerides Test",
+        "url": "https://medlineplus.gov/lab-tests/triglycerides-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "glucose_fasting",
+    "name": "Fasting Glucose",
+    "shortName": "Glucose",
+    "aliases": ["glucose", "fasting glucose", "blood glucose", "glucose, fasting", "fbg", "fbs"],
+    "category": "Metabolic & Glucose",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.0555,
+    "rangeGeneral": { "low": 70, "high": 99 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Measures the amount of sugar (glucose) in your blood after fasting overnight.",
+    "whyTested": "Core screening marker for metabolic health, prediabetes, diabetes, and low blood sugar (hypoglycemia).",
+    "lowNotes": "Values below 70 mg/dL can cause shakiness or dizziness; discuss with your clinician if fasting wasn't prolonged or if you take glucose-lowering medicines.",
+    "highNotes": "Fasting glucose of 100–125 mg/dL falls in the prediabetes range; 126+ mg/dL on two separate tests generally indicates diabetes (per ADA criteria).",
+    "questionsForDoctor": [
+      "Should we interpret this alongside my HbA1c?",
+      "Does a repeat fasting test make sense to confirm?"
+    ],
+    "citations": [
+      {
+        "id": "glu-1",
+        "source": "ADA / MedlinePlus",
+        "title": "Blood Glucose Test",
+        "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "hba1c",
+    "name": "Hemoglobin A1c",
+    "shortName": "HbA1c",
+    "aliases": ["hba1c", "a1c", "hemoglobin a1c", "glycated hemoglobin", "hgba1c"],
+    "category": "Metabolic & Glucose",
+    "conventionalUnit": "%",
+    "siUnit": "mmol/mol",
+    "siConversionFactor": 10.929,
+    "rangeGeneral": { "low": null, "high": 5.6 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "HbA1c estimates your average blood sugar over roughly the past 2–3 months.",
+    "whyTested": "Less sensitive to day-to-day meals than fasting glucose; used to screen and monitor prediabetes and diabetes.",
+    "lowNotes": "Unusually low A1c can occasionally be influenced by anemia, blood loss, or conditions that shorten red blood cell lifespan.",
+    "highNotes": "Per ADA guidelines, 5.7–6.4% is the prediabetes range and 6.5%+ generally indicates diabetes. Targets differ for people already managing diabetes.",
+    "questionsForDoctor": [
+      "What lifestyle habits or follow-up timeline do you recommend for this A1c?",
+      "Could anemia or RBC traits affect the accuracy of my A1c?"
+    ],
+    "citations": [
+      {
+        "id": "a1c-1",
+        "source": "NIDDK (NIH)",
+        "title": "The A1C Test & Diabetes",
+        "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "insulin_fasting",
+    "name": "Fasting Insulin",
+    "shortName": "Insulin",
+    "aliases": ["insulin", "fasting insulin", "insulin, fasting"],
+    "category": "Metabolic & Glucose",
+    "conventionalUnit": "uIU/mL",
+    "siUnit": "pmol/L",
+    "siConversionFactor": 6.945,
+    "rangeGeneral": { "low": 2.6, "high": 24.9 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Insulin is the hormone that helps cells absorb glucose from the bloodstream.",
+    "whyTested": "Sometimes ordered with fasting glucose to assess insulin resistance.",
+    "lowNotes": "Very low insulin paired with high blood glucose may indicate reduced insulin production.",
+    "highNotes": "Higher fasting insulin alongside normal or rising glucose can suggest insulin resistance.",
+    "questionsForDoctor": [
+      "How does my fasting insulin relate to my fasting glucose and HbA1c?"
+    ],
+    "citations": [
+      {
+        "id": "ins-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Insulin in Blood",
+        "url": "https://medlineplus.gov/lab-tests/insulin-in-blood/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "tsh",
+    "name": "Thyroid-Stimulating Hormone",
+    "shortName": "TSH",
+    "aliases": ["tsh", "thyroid stimulating hormone", "thyrotropin"],
+    "category": "Thyroid",
+    "conventionalUnit": "uIU/mL",
+    "siUnit": "mIU/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 0.4, "high": 4.0 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "TSH is a pituitary signal that tells your thyroid gland how hard to work. High TSH usually means the thyroid is underactive; low TSH can mean it is overactive.",
+    "whyTested": "Primary first-line test for fatigue, weight changes, cold/heat intolerance, or routine thyroid screening.",
+    "lowNotes": "Low TSH can suggest an overactive thyroid (hyperthyroidism) or excess thyroid medication.",
+    "highNotes": "High TSH can suggest an underactive thyroid (hypothyroidism). Mild elevations are often rechecked with Free T4 before deciding on treatment.",
+    "questionsForDoctor": [
+      "Should we also check Free T4 or thyroid antibodies (TPO)?",
+      "Could time of day, recent illness, or biotin supplements affect my TSH?"
+    ],
+    "citations": [
+      {
+        "id": "tsh-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "TSH (Thyroid-Stimulating Hormone) Test",
+        "url": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+      }
+    ],
+    "decimalPlaces": 2
+  },
+  {
+    "id": "free_t4",
+    "name": "Free T4",
+    "shortName": "FT4",
+    "aliases": ["free t4", "ft4", "thyroxine free", "t4 free", "free thyroxine"],
+    "category": "Thyroid",
+    "conventionalUnit": "ng/dL",
+    "siUnit": "pmol/L",
+    "siConversionFactor": 12.87,
+    "rangeGeneral": { "low": 0.8, "high": 1.8 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Free T4 measures the active, unbound form of the main hormone produced by your thyroid gland.",
+    "whyTested": "Ordered alongside TSH to confirm whether the thyroid is producing too little or too much hormone.",
+    "lowNotes": "Low Free T4 with high TSH supports overt hypothyroidism.",
+    "highNotes": "High Free T4 with low TSH supports hyperthyroidism or an over-replaced thyroid dose.",
+    "questionsForDoctor": [
+      "How do my TSH and Free T4 readings line up together?"
+    ],
+    "citations": [
+      {
+        "id": "ft4-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Thyroxine (T4) Test",
+        "url": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/"
+      }
+    ],
+    "decimalPlaces": 2
+  },
+  {
+    "id": "alt",
+    "name": "Alanine Aminotransferase",
+    "shortName": "ALT",
+    "aliases": ["alt", "sgpt", "alanine aminotransferase", "alanine transaminase"],
+    "category": "Liver Function",
+    "conventionalUnit": "U/L",
+    "siUnit": "U/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 7, "high": 45 },
+    "rangeMale": { "low": 10, "high": 45 },
+    "rangeFemale": { "low": 7, "high": 35 },
+    "plainSummary": "ALT is an enzyme found mainly in the liver; higher levels in blood can signal liver cell irritation or stress.",
+    "whyTested": "Part of a metabolic/liver panel to check liver health and monitor medications or supplements.",
+    "lowNotes": "Low ALT is usually not a clinical concern.",
+    "highNotes": "Mild elevations can occur with fatty liver, recent intense exercise, alcohol, supplements, or medications like acetaminophen or statins.",
+    "questionsForDoctor": [
+      "Could recent workouts, supplements, or medications have raised my ALT?",
+      "When should we recheck my liver enzymes?"
+    ],
+    "citations": [
+      {
+        "id": "alt-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "ALT Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/alt-blood-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "ast",
+    "name": "Aspartate Aminotransferase",
+    "shortName": "AST",
+    "aliases": ["ast", "sgot", "aspartate aminotransferase", "aspartate transaminase"],
+    "category": "Liver Function",
+    "conventionalUnit": "U/L",
+    "siUnit": "U/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 10, "high": 40 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "AST is an enzyme found in the liver, heart, and muscles.",
+    "whyTested": "Evaluated with ALT to screen for liver stress, though strenuous exercise can also bump AST temporarily.",
+    "lowNotes": "Low AST is typically not clinically significant.",
+    "highNotes": "If AST is elevated without ALT rising much, muscle breakdown from heavy workouts is a common non-liver cause.",
+    "questionsForDoctor": [
+      "What does the ratio of my AST to ALT suggest?"
+    ],
+    "citations": [
+      {
+        "id": "ast-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "AST Test",
+        "url": "https://medlineplus.gov/lab-tests/ast-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "bilirubin_total",
+    "name": "Total Bilirubin",
+    "shortName": "Bilirubin",
+    "aliases": ["bilirubin", "total bilirubin", "bilirubin total", "tbili"],
+    "category": "Liver Function",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "umol/L",
+    "siConversionFactor": 17.1,
+    "rangeGeneral": { "low": 0.1, "high": 1.2 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Bilirubin is a yellow pigment formed when old red blood cells break down and is cleared by the liver.",
+    "whyTested": "Evaluates liver clearance, bile ducts, and certain red blood cell turnover conditions.",
+    "lowNotes": "Low bilirubin is generally harmless.",
+    "highNotes": "Mildly elevated total bilirubin in otherwise normal labs is often benign Gilbert syndrome or fasting; larger increases warrant checking direct bilirubin.",
+    "questionsForDoctor": [
+      "Should we check direct vs. indirect bilirubin to clarify this value?"
+    ],
+    "citations": [
+      {
+        "id": "bili-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Bilirubin Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "albumin",
+    "name": "Albumin",
+    "shortName": "Albumin",
+    "aliases": ["albumin", "serum albumin"],
+    "category": "Liver Function",
+    "conventionalUnit": "g/dL",
+    "siUnit": "g/L",
+    "siConversionFactor": 10.0,
+    "rangeGeneral": { "low": 3.5, "high": 5.0 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Albumin is the main protein made by the liver; it keeps fluid inside blood vessels and transports hormones and nutrients.",
+    "whyTested": "Reflects liver synthetic function, kidney protein loss, hydration, and nutritional status.",
+    "lowNotes": "Low albumin can accompany inflammation, liver disease, kidney protein loss, or inadequate nutrition.",
+    "highNotes": "Slightly elevated albumin is most often caused by mild dehydration.",
+    "questionsForDoctor": [
+      "Does my albumin align with my hydration and other protein/liver markers?"
+    ],
+    "citations": [
+      {
+        "id": "alb-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Albumin Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/albumin-blood-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "alp",
+    "name": "Alkaline Phosphatase",
+    "shortName": "ALP",
+    "aliases": ["alp", "alkaline phosphatase", "alk phos"],
+    "category": "Liver Function",
+    "conventionalUnit": "U/L",
+    "siUnit": "U/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 44, "high": 147 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "ALP is an enzyme mainly originating from the liver, bile ducts, and bones.",
+    "whyTested": "Part of a standard liver panel and also helps evaluate bone turnover.",
+    "lowNotes": "Low ALP is uncommon and sometimes linked to zinc or nutrient deficiencies.",
+    "highNotes": "Elevated ALP can reflect bile duct stress, bone healing/growth, or vitamin D deficiency.",
+    "questionsForDoctor": [
+      "Should we check GGT to clarify whether ALP is coming from liver or bone?"
+    ],
+    "citations": [
+      {
+        "id": "alp-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Alkaline Phosphatase",
+        "url": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "creatinine",
+    "name": "Creatinine",
+    "shortName": "Creatinine",
+    "aliases": ["creatinine", "creat", "serum creatinine", "cr"],
+    "category": "Kidney Function",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "umol/L",
+    "siConversionFactor": 88.4,
+    "rangeGeneral": { "low": 0.6, "high": 1.3 },
+    "rangeMale": { "low": 0.7, "high": 1.3 },
+    "rangeFemale": { "low": 0.6, "high": 1.1 },
+    "plainSummary": "Creatinine is a natural muscle waste product filtered out by your kidneys.",
+    "whyTested": "Widely used marker for estimating kidney filtering function (eGFR).",
+    "lowNotes": "Lower creatinine is often normal in people with smaller muscle mass.",
+    "highNotes": "Higher values can reflect dehydration, high muscle mass, creatine supplementation, recent heavy exercise, or reduced kidney filtration.",
+    "questionsForDoctor": [
+      "Could my muscle mass, hydration, or supplements be affecting creatinine?",
+      "What is my corresponding eGFR?"
+    ],
+    "citations": [
+      {
+        "id": "cr-1",
+        "source": "NIDDK (NIH)",
+        "title": "Creatinine & Kidney Function",
+        "url": "https://medlineplus.gov/lab-tests/creatinine-test/"
+      }
+    ],
+    "decimalPlaces": 2
+  },
+  {
+    "id": "egfr",
+    "name": "Estimated GFR",
+    "shortName": "eGFR",
+    "aliases": ["egfr", "estimated gfr", "gfr", "egfr ck-epi"],
+    "category": "Kidney Function",
+    "conventionalUnit": "mL/min/1.73m²",
+    "siUnit": "mL/min/1.73m²",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 60, "high": null, "optimalLow": 90 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Estimates how well your kidneys filter waste from your blood using creatinine, age, and sex.",
+    "whyTested": "Standard screening estimate for kidney health.",
+    "lowNotes": "Values persistently below 60 warrant evaluation with a clinician and urine albumin testing. Temporary dips can occur with dehydration.",
+    "highNotes": "Values of 60 or higher (especially 90+) are generally considered normal kidney filtration.",
+    "questionsForDoctor": [
+      "Should we also check a urine albumin-to-creatinine ratio (uACR)?"
+    ],
+    "citations": [
+      {
+        "id": "egfr-1",
+        "source": "NIDDK (NIH)",
+        "title": "Explaining Your Kidney Test Results",
+        "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "bun",
+    "name": "Blood Urea Nitrogen",
+    "shortName": "BUN",
+    "aliases": ["bun", "blood urea nitrogen", "urea nitrogen"],
+    "category": "Kidney Function",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.357,
+    "rangeGeneral": { "low": 7, "high": 20 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "BUN measures a waste product formed when your body breaks down protein, which your kidneys clear.",
+    "whyTested": "Evaluated with creatinine to check kidney function and hydration.",
+    "lowNotes": "Low BUN can occur with low protein intake or overhydration.",
+    "highNotes": "Higher BUN is commonly caused by mild dehydration, a high-protein diet, or reduced kidney clearance.",
+    "questionsForDoctor": [
+      "Does my BUN-to-creatinine ratio suggest dehydration or something else?"
+    ],
+    "citations": [
+      {
+        "id": "bun-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "BUN (Blood Urea Nitrogen)",
+        "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "sodium",
+    "name": "Sodium",
+    "shortName": "Na",
+    "aliases": ["sodium", "na", "serum sodium"],
+    "category": "Electrolytes",
+    "conventionalUnit": "mEq/L",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 136, "high": 145 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Sodium is a key electrolyte that regulates fluid balance, blood pressure, and nerve/muscle signals.",
+    "whyTested": "Part of basic metabolic panels to evaluate hydration, kidney function, and medication effects.",
+    "lowNotes": "Low sodium (hyponatremia) can be caused by excess water intake, certain medications (like diuretics or SSRIs), or hormonal changes.",
+    "highNotes": "Mildly high sodium is most often linked to inadequate fluid intake or dehydration.",
+    "questionsForDoctor": [
+      "Could hydration habits or my current medications be affecting my sodium?"
+    ],
+    "citations": [
+      {
+        "id": "na-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Sodium Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/sodium-blood-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "potassium",
+    "name": "Potassium",
+    "shortName": "K",
+    "aliases": ["potassium", "k", "serum potassium"],
+    "category": "Electrolytes",
+    "conventionalUnit": "mEq/L",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 3.5, "high": 5.1 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Potassium is essential for steady heart rhythm, muscle contraction, and nerve signaling.",
+    "whyTested": "Carefully monitored during routine bloodwork, blood pressure treatment, or kidney evaluation.",
+    "lowNotes": "Low potassium can result from diuretics, gastrointestinal losses, or low dietary intake.",
+    "highNotes": "Mildly elevated potassium is sometimes a lab sample artifact (hemolysis) or linked to kidneys/medications; doctors often recheck if unexpectedly high.",
+    "questionsForDoctor": [
+      "If my potassium is high, could the sample have been hemolyzed and worth repeating?"
+    ],
+    "citations": [
+      {
+        "id": "k-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Potassium Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/potassium-blood-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "calcium",
+    "name": "Calcium",
+    "shortName": "Ca",
+    "aliases": ["calcium", "ca", "total calcium", "serum calcium"],
+    "category": "Electrolytes",
+    "conventionalUnit": "mg/dL",
+    "siUnit": "mmol/L",
+    "siConversionFactor": 0.25,
+    "rangeGeneral": { "low": 8.6, "high": 10.2 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Calcium supports strong bones, muscle function, nerve signaling, and blood clotting.",
+    "whyTested": "Checked routinely as part of metabolic panels and parathyroid/bone health evaluations.",
+    "lowNotes": "Low total calcium can reflect low albumin levels, vitamin D deficiency, or parathyroid issues.",
+    "highNotes": "High calcium warrants evaluation of parathyroid hormone (PTH), hydration, and supplements.",
+    "questionsForDoctor": [
+      "Should we interpret this calcium adjusted for my albumin level?"
+    ],
+    "citations": [
+      {
+        "id": "ca-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Calcium Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "vitamin_d",
+    "name": "Vitamin D (25-OH)",
+    "shortName": "Vit D",
+    "aliases": ["vitamin d", "25-oh vitamin d", "25-hydroxyvitamin d", "vit d", "vitamin d 25-hydroxy"],
+    "category": "Iron & Vitamins",
+    "conventionalUnit": "ng/mL",
+    "siUnit": "nmol/L",
+    "siConversionFactor": 2.496,
+    "rangeGeneral": { "low": 30, "high": 100, "optimalLow": 30, "optimalHigh": 60 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "25-hydroxyvitamin D reflects your body's vitamin D stores, important for bone mineralization, immune function, and muscle strength.",
+    "whyTested": "Commonly checked for fatigue, bone health, limited sun exposure, or monitoring supplementation.",
+    "lowNotes": "Values of 20–29 ng/mL are often labeled insufficient; <20 ng/mL is generally considered deficient (thresholds vary slightly by guideline).",
+    "highNotes": "Values above 100 ng/mL are typically due to high-dose supplementation and should be reviewed with a clinician.",
+    "questionsForDoctor": [
+      "What vitamin D3 dose and recheck interval do you recommend?",
+      "Is this level appropriate for my bone health goals?"
+    ],
+    "citations": [
+      {
+        "id": "vitd-1",
+        "source": "NIH Office of Dietary Supplements",
+        "title": "Vitamin D Fact Sheet",
+        "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "vitamin_b12",
+    "name": "Vitamin B12",
+    "shortName": "B12",
+    "aliases": ["vitamin b12", "b12", "cobalamin", "cyanocobalamin"],
+    "category": "Iron & Vitamins",
+    "conventionalUnit": "pg/mL",
+    "siUnit": "pmol/L",
+    "siConversionFactor": 0.7378,
+    "rangeGeneral": { "low": 232, "high": 1245 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Vitamin B12 supports nerve function, DNA synthesis, and healthy red blood cell formation.",
+    "whyTested": "Checked for fatigue, tingling/numbness, vegetarian/vegan diets, metformin or PPI use, or high MCV.",
+    "lowNotes": "Borderline-low B12 (200–350 pg/mL) can sometimes still produce symptoms; doctors may check MMA to confirm.",
+    "highNotes": "Elevated B12 is frequently caused by recent supplementation and is usually benign, though unexplained high levels can be discussed.",
+    "questionsForDoctor": [
+      "If my B12 is borderline, would methylmalonic acid (MMA) help clarify?",
+      "Are oral supplements or dietary changes sufficient?"
+    ],
+    "citations": [
+      {
+        "id": "b12-1",
+        "source": "NIH Office of Dietary Supplements",
+        "title": "Vitamin B12 Fact Sheet",
+        "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "ferritin",
+    "name": "Ferritin",
+    "shortName": "Ferritin",
+    "aliases": ["ferritin", "serum ferritin"],
+    "category": "Iron & Vitamins",
+    "conventionalUnit": "ng/mL",
+    "siUnit": "ug/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": 30, "high": 300 },
+    "rangeMale": { "low": 30, "high": 400 },
+    "rangeFemale": { "low": 15, "high": 150 },
+    "plainSummary": "Ferritin is your body's main iron-storage protein and is the most sensitive early indicator of iron deficiency.",
+    "whyTested": "Evaluated for fatigue, hair thinning, heavy periods, endurance training, or abnormal CBC indices.",
+    "lowNotes": "Low ferritin indicates depleted iron stores even before hemoglobin drops into anemia.",
+    "highNotes": "Because ferritin is also an inflammation marker, high levels can reflect infection, chronic inflammation, liver stress, or iron overload.",
+    "questionsForDoctor": [
+      "Should we interpret ferritin alongside CRP (inflammation) or iron saturation?"
+    ],
+    "citations": [
+      {
+        "id": "fer-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Ferritin Blood Test",
+        "url": "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "iron",
+    "name": "Serum Iron",
+    "shortName": "Iron",
+    "aliases": ["iron", "serum iron", "fe", "iron total"],
+    "category": "Iron & Vitamins",
+    "conventionalUnit": "ug/dL",
+    "siUnit": "umol/L",
+    "siConversionFactor": 0.1791,
+    "rangeGeneral": { "low": 60, "high": 170 },
+    "rangeMale": { "low": 65, "high": 175 },
+    "rangeFemale": { "low": 50, "high": 170 },
+    "plainSummary": "Measures iron currently circulating in your blood; it fluctuates throughout the day and with meals.",
+    "whyTested": "Always interpreted as part of an iron panel alongside ferritin, TIBC, and transferrin saturation.",
+    "lowNotes": "Low serum iron can occur with iron deficiency, inflammation, or late-day testing.",
+    "highNotes": "High serum iron can follow recent iron supplements/meals or iron-overload conditions.",
+    "questionsForDoctor": [
+      "How does my serum iron compare with my ferritin and transferrin saturation?"
+    ],
+    "citations": [
+      {
+        "id": "fe-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "Iron Tests",
+        "url": "https://medlineplus.gov/lab-tests/iron-tests/"
+      }
+    ],
+    "decimalPlaces": 0
+  },
+  {
+    "id": "folate",
+    "name": "Folate (Vitamin B9)",
+    "shortName": "Folate",
+    "aliases": ["folate", "folic acid", "vitamin b9", "serum folate"],
+    "category": "Iron & Vitamins",
+    "conventionalUnit": "ng/mL",
+    "siUnit": "nmol/L",
+    "siConversionFactor": 2.266,
+    "rangeGeneral": { "low": 4.0, "high": 20.0 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "Folate is a B vitamin required for cell division, DNA repair, and healthy red blood cell production.",
+    "whyTested": "Checked alongside vitamin B12 for anemia, elevated MCV, or preconception health.",
+    "lowNotes": "Low folate may reflect low intake of leafy greens/legumes, malabsorption, or certain medications.",
+    "highNotes": "Elevated serum folate usually reflects fortified foods or supplements and is rarely concerning.",
+    "questionsForDoctor": [
+      "Do my folate and B12 levels look balanced together?"
+    ],
+    "citations": [
+      {
+        "id": "fol-1",
+        "source": "NIH Office of Dietary Supplements",
+        "title": "Folate Fact Sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+      }
+    ],
+    "decimalPlaces": 1
+  },
+  {
+    "id": "crp",
+    "name": "C-Reactive Protein (hs-CRP)",
+    "shortName": "hs-CRP",
+    "aliases": ["crp", "hs-crp", "hscrp", "c-reactive protein", "high sensitivity crp"],
+    "category": "Metabolic & Glucose",
+    "conventionalUnit": "mg/L",
+    "siUnit": "mg/L",
+    "siConversionFactor": 1.0,
+    "rangeGeneral": { "low": null, "high": 3.0, "optimalHigh": 1.0 },
+    "rangeMale": null,
+    "rangeFemale": null,
+    "plainSummary": "CRP is a protein made by the liver when inflammation is present anywhere in the body.",
+    "whyTested": "High-sensitivity CRP helps evaluate systemic inflammation and cardiovascular risk.",
+    "lowNotes": "Low CRP (<1.0 mg/L) generally reflects low systemic inflammation.",
+    "highNotes": "Even a mild cold, injury, or poor sleep can raise CRP temporarily. Persistently elevated readings are reviewed with a physician.",
+    "questionsForDoctor": [
+      "Could a recent infection or injury explain this CRP reading?"
+    ],
+    "citations": [
+      {
+        "id": "crp-1",
+        "source": "MedlinePlus (NIH)",
+        "title": "C-Reactive Protein (CRP) Test",
+        "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+      }
+    ],
+    "decimalPlaces": 1
+  }
+]

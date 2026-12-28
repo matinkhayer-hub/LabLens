@@ -32,7 +32,7 @@ public enum BiomarkerCategory: String, Codable, CaseIterable, Identifiable, Send
         case .metabolic: return "bolt.heart.fill"
         case .thyroid: return "waveform.path.ecg"
         case .liver: return "cross.case.fill"
-        case .kidney: return "lungs.fill"
+        case .kidney: return "cross.vial.fill"
         case .electrolytes: return "atom"
         case .vitaminsAndIron: return "sun.max.fill"
         }
@@ -92,6 +92,8 @@ public struct Biomarker: Codable, Hashable, Identifiable, Sendable {
     public let siUnit: String
     /// Multiply conventional value by `siConversionFactor` to obtain SI value.
     public let siConversionFactor: Double
+    /// Added after multiplying, for scales that do not share a zero point (HbA1c: % to mmol/mol).
+    public let siOffset: Double?
     public let rangeGeneral: ReferenceRange
     public let rangeMale: ReferenceRange?
     public let rangeFemale: ReferenceRange?
@@ -120,17 +122,25 @@ public struct Biomarker: Codable, Hashable, Identifiable, Sendable {
 
     public func convert(value: Double, from source: UnitSystem, to target: UnitSystem) -> Double {
         guard source != target, siConversionFactor > 0 else { return value }
+        let offset = siOffset ?? 0
         if source == .conventional && target == .si {
-            return value * siConversionFactor
+            return value * siConversionFactor + offset
         } else {
-            return value / siConversionFactor
+            return (value - offset) / siConversionFactor
         }
     }
 
     public func format(value: Double, in system: UnitSystem) -> String {
-        let decimals = system == .si && abs(siConversionFactor - 1.0) > 0.001
-            ? max(decimalPlaces, 1)
-            : decimalPlaces
+        let decimals: Int
+        if system == .conventional || abs(siConversionFactor - 1.0) <= 0.001 {
+            decimals = decimalPlaces
+        } else if siConversionFactor >= 10 {
+            decimals = 0
+        } else if siConversionFactor < 0.3 {
+            decimals = 2
+        } else {
+            decimals = max(decimalPlaces, 1)
+        }
         return String(format: "%.\(decimals)f", value)
     }
 

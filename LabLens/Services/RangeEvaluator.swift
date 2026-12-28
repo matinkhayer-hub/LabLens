@@ -14,8 +14,15 @@ public enum RangeEvaluator {
     public static func evaluate(
         value: Double,
         for biomarker: Biomarker,
-        sex: BiologicalSex
+        sex: BiologicalSex,
+        unitSystem: UnitSystem = .conventional
     ) -> Evaluation {
+        func difference(_ upper: Double, _ lower: Double) -> String {
+            let diff = biomarker.convert(value: upper, from: .conventional, to: unitSystem)
+                - biomarker.convert(value: lower, from: .conventional, to: unitSystem)
+            return "\(biomarker.format(value: max(diff, 0), in: unitSystem)) \(biomarker.unit(for: unitSystem))"
+        }
+
         let range = biomarker.referenceRange(for: sex)
         let status = classify(value: value, in: range)
 
@@ -31,8 +38,7 @@ public enum RangeEvaluator {
             delta = "Within typical reference range"
         case .low:
             if let low = range.low {
-                let diff = max(low - value, 0)
-                delta = "\(biomarker.format(value: diff, in: .conventional)) \(biomarker.conventionalUnit) below lower limit"
+                delta = "\(difference(low, value)) below lower limit"
             } else {
                 delta = "Below reference range"
             }
@@ -40,8 +46,7 @@ public enum RangeEvaluator {
             delta = "Slightly below reference threshold"
         case .high:
             if let high = range.high {
-                let diff = max(value - high, 0)
-                delta = "\(biomarker.format(value: diff, in: .conventional)) \(biomarker.conventionalUnit) above upper limit"
+                delta = "\(difference(value, high)) above upper limit"
             } else {
                 delta = "Above reference range"
             }

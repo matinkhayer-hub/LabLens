@@ -42,6 +42,8 @@ public struct LabPanelReport: Codable, Hashable, Identifiable, Sendable {
     public var labName: String
     public var entries: [LabEntry]
 
+    public var isSample: Bool { labName == SampleData.labName }
+
     public init(
         id: UUID = UUID(),
         title: String,

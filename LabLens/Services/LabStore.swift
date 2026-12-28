@@ -43,7 +43,12 @@ public final class LabStore {
         sortedReports.first
     }
 
+    public var hasOwnReports: Bool {
+        reports.contains { !$0.isSample }
+    }
+
     public func addReport(_ report: LabPanelReport) {
+        removeSamples()
         reports.append(report)
         saveReports()
     }
@@ -62,6 +67,7 @@ public final class LabStore {
             to: .conventional
         )
         let entry = LabEntry(biomarkerID: biomarkerID, value: canonical, note: note)
+        removeSamples()
 
         if let index = reports.firstIndex(where: { Calendar.current.isDate($0.date, inSameDayAs: date) }) {
             reports[index].entries.removeAll { $0.biomarkerID == biomarkerID }
@@ -77,7 +83,13 @@ public final class LabStore {
         saveReports()
     }
 
+    /// Sample values must never mix with, or replace, the user's own results.
+    private func removeSamples() {
+        reports.removeAll(where: \.isSample)
+    }
+
     public func loadSampleData() {
+        guard !hasOwnReports else { return }
         reports = SampleData.sampleReports()
         saveReports()
     }
@@ -104,12 +116,18 @@ public final class LabStore {
     }
 
     private func loadReports() {
-        guard FileManager.default.fileExists(atPath: reportsFileURL.path),
-              let data = try? Data(contentsOf: reportsFileURL),
-              let decoded = try? JSONDecoder().decode([LabPanelReport].self, from: data) else {
+        guard FileManager.default.fileExists(atPath: reportsFileURL.path) else {
             // Preload sample data on first launch so users can explore trends immediately.
             reports = SampleData.sampleReports()
             saveReports()
+            return
+        }
+        // An existing file that cannot be read is the user's data: never overwrite it with samples.
+        guard let data = try? Data(contentsOf: reportsFileURL) else { return }
+        guard let decoded = try? JSONDecoder().decode([LabPanelReport].self, from: data) else {
+            let backupURL = reportsFileURL.deletingLastPathComponent()
+                .appendingPathComponent("lablens_reports_unreadable_\(Int(Date().timeIntervalSince1970)).json")
+            try? FileManager.default.moveItem(at: reportsFileURL, to: backupURL)
             return
         }
         reports = decoded

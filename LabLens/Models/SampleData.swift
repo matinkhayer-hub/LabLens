@@ -1,6 +1,8 @@
 import Foundation
 
 public enum SampleData {
+    public static let labName = "Sample Lab"
+
     public static func sampleReports(referenceDate: Date = Date()) -> [LabPanelReport] {
         let cal = Calendar.current
         let dateLatest = cal.date(byAdding: .day, value: -14, to: referenceDate) ?? referenceDate
@@ -10,7 +12,7 @@ public enum SampleData {
         let latest = LabPanelReport(
             title: "Annual Wellness Panel",
             date: dateLatest,
-            labName: "Sample Lab",
+            labName: labName,
             entries: [
                 LabEntry(biomarkerID: "hemoglobin", value: 14.2),
                 LabEntry(biomarkerID: "wbc", value: 6.4),
@@ -37,7 +39,7 @@ public enum SampleData {
         let mid = LabPanelReport(
             title: "6-Month Follow-Up",
             date: dateMid,
-            labName: "Sample Lab",
+            labName: labName,
             entries: [
                 LabEntry(biomarkerID: "hemoglobin", value: 13.8),
                 LabEntry(biomarkerID: "wbc", value: 6.9),
@@ -58,7 +60,7 @@ public enum SampleData {
         let old = LabPanelReport(
             title: "Baseline Bloodwork",
             date: dateOld,
-            labName: "Sample Lab",
+            labName: labName,
             entries: [
                 LabEntry(biomarkerID: "total_cholesterol", value: 222),
                 LabEntry(biomarkerID: "ldl", value: 138),

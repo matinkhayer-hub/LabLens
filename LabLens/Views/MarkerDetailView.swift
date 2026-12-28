@@ -87,7 +87,12 @@ struct MarkerDetailView: View {
                 .font(.title2.weight(.bold))
 
             if let value {
-                let eval = RangeEvaluator.evaluate(value: value, for: biomarker, sex: store.biologicalSex)
+                let eval = RangeEvaluator.evaluate(
+                    value: value,
+                    for: biomarker,
+                    sex: store.biologicalSex,
+                    unitSystem: store.unitSystem
+                )
                 let displayValue = biomarker.convert(value: value, from: .conventional, to: store.unitSystem)
 
                 HStack(alignment: .firstTextBaseline) {
@@ -131,6 +136,10 @@ struct MarkerDetailView: View {
                         yEnd: .value("High", high)
                     )
                     .foregroundStyle(RangeStatus.normal.color.opacity(0.12))
+                } else if let limit = refHigh ?? refLow {
+                    RuleMark(y: .value("Limit", limit))
+                        .foregroundStyle(RangeStatus.normal.color.opacity(0.7))
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
                 }
 
                 ForEach(Array(history.enumerated()), id: \.offset) { _, point in

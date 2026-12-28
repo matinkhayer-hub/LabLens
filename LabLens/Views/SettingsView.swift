@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(LabStore.self) private var store
+    @State private var confirmClear = false
 
     var body: some View {
         @Bindable var store = store
@@ -27,8 +28,18 @@ struct SettingsView: View {
                     Button("Load Sample Reports") {
                         store.loadSampleData()
                     }
+                    .disabled(store.hasOwnReports)
                     Button("Clear All Lab Reports", role: .destructive) {
-                        store.clearAllData()
+                        confirmClear = true
+                    }
+                    .confirmationDialog(
+                        "Delete all lab reports from this device?",
+                        isPresented: $confirmClear,
+                        titleVisibility: .visible
+                    ) {
+                        Button("Delete All", role: .destructive) { store.clearAllData() }
+                    } message: {
+                        Text("This cannot be undone.")
                     }
                 }
 

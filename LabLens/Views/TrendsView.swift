@@ -30,25 +30,38 @@ struct TrendsView: View {
             }
             .background(AppTheme.screenBackground)
             .navigationTitle("Trends")
+            .navigationDestination(for: String.self) { markerID in
+                // The value comes from the store, so an open page never shows outdated data.
+                if let marker = store.database.biomarker(id: markerID) {
+                    MarkerDetailView(biomarker: marker)
+                }
+            }
         }
     }
 
     private func markerPicker(tracked: [Biomarker], activeID: String) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(tracked) { marker in
-                    let isSelected = marker.id == activeID
-                    Button {
-                        selectedBiomarkerID = marker.id
-                    } label: {
-                        Text(marker.shortName)
-                            .font(.subheadline.weight(.medium))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(isSelected ? AppTheme.accent : AppTheme.cardBackground, in: Capsule())
-                            .foregroundStyle(isSelected ? .white : .primary)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(tracked) { marker in
+                        let isSelected = marker.id == activeID
+                        Button {
+                            selectedBiomarkerID = marker.id
+                        } label: {
+                            Text(marker.shortName)
+                                .font(.subheadline.weight(.medium))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(isSelected ? AppTheme.accent : AppTheme.cardBackground, in: Capsule())
+                                .foregroundStyle(isSelected ? .white : .primary)
+                        }
+                        .id(marker.id)
                     }
                 }
+            }
+            .onAppear { proxy.scrollTo(activeID, anchor: .center) }
+            .onChange(of: activeID) { _, newID in
+                withAnimation { proxy.scrollTo(newID, anchor: .center) }
             }
         }
     }
@@ -71,9 +84,7 @@ struct TrendsView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                NavigationLink {
-                    MarkerDetailView(biomarker: marker, latestValue: history.last?.value)
-                } label: {
+                NavigationLink(value: marker.id) {
                     Text("Details")
                         .font(.caption.weight(.semibold))
                 }

@@ -69,6 +69,11 @@ struct DashboardView: View {
                     Text(report.date.formatted(date: .abbreviated, time: .omitted))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    if report.isSample {
+                        Text("Sample data")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(AppTheme.accent)
+                    }
                 }
                 Spacer()
                 Menu {

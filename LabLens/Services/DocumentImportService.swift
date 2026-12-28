@@ -1,6 +1,7 @@
 import Foundation
 
 #if os(iOS)
+import ImageIO
 import PDFKit
 import UIKit
 import Vision
@@ -74,25 +75,39 @@ public enum DocumentImportService {
             throw DocumentImportError.unreadableDocument
         }
 
-        return try await withCheckedThrowingContinuation { continuation in
-            let request = VNRecognizeTextRequest { request, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-                let observations = request.results as? [VNRecognizedTextObservation] ?? []
-                let lines = observations.compactMap { $0.topCandidates(1).first?.string }
-                continuation.resume(returning: lines.joined(separator: "\n"))
-            }
-            request.recognitionLevel = .accurate
-            request.usesLanguageCorrection = false
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
 
-            let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-            do {
-                try handler.perform([request])
-            } catch {
-                continuation.resume(throwing: error)
-            }
+        let handler = VNImageRequestHandler(
+            cgImage: cgImage,
+            orientation: CGImagePropertyOrientation(image.imageOrientation),
+            options: [:]
+        )
+        try handler.perform([request])
+
+        let pieces = (request.results ?? []).compactMap { observation -> OCRTextPiece? in
+            guard let text = observation.topCandidates(1).first?.string else { return nil }
+            let run = observation.topRight.x - observation.topLeft.x
+            let slope = run > 0 ? (observation.topRight.y - observation.topLeft.y) / run : 0
+            return OCRTextPiece(text: text, box: observation.boundingBox, slope: slope)
+        }
+        return LabReportParser.assembleRows(from: pieces)
+    }
+}
+
+private extension CGImagePropertyOrientation {
+    init(_ orientation: UIImage.Orientation) {
+        switch orientation {
+        case .up: self = .up
+        case .down: self = .down
+        case .left: self = .left
+        case .right: self = .right
+        case .upMirrored: self = .upMirrored
+        case .downMirrored: self = .downMirrored
+        case .leftMirrored: self = .leftMirrored
+        case .rightMirrored: self = .rightMirrored
+        @unknown default: self = .up
         }
     }
 }

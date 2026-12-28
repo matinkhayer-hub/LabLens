@@ -1,3 +1,4 @@
+import CoreGraphics
 import XCTest
 @testable import LabLensCore
 
@@ -203,5 +204,91 @@ final class LabLensCoreTests: XCTestCase {
         XCTAssertTrue(summary.contains("FLAGGED RESULTS (1)"))
         XCTAssertTrue(summary.contains("Vitamin D"))
         XCTAssertTrue(summary.contains("not a medical diagnosis"))
+    }
+
+    // MARK: - Regressions
+
+    private func parsedValue(_ line: String, _ id: String) -> Double? {
+        LabReportParser.parse(rawText: line).first { $0.biomarkerID == id }?.value
+    }
+
+    func testHbA1cUsesOffsetConversion() throws {
+        let a1c = try XCTUnwrap(BiomarkerDatabase.shared.biomarker(id: "hba1c"))
+        XCTAssertEqual(a1c.convert(value: 5.5, from: .conventional, to: .si), 37, accuracy: 0.5)
+        XCTAssertEqual(a1c.convert(value: 6.5, from: .conventional, to: .si), 48, accuracy: 0.5)
+        XCTAssertEqual(a1c.convert(value: 48, from: .si, to: .conventional), 6.5, accuracy: 0.05)
+        XCTAssertEqual(parsedValue("HbA1c 37 mmol/mol", "hba1c") ?? 0, 5.5, accuracy: 0.05)
+    }
+
+    func testParserConvertsSIUnitsAndRejectsForeignUnits() {
+        XCTAssertEqual(parsedValue("Vitamin D 60 nmol/L", "vitamin_d") ?? 0, 24.0, accuracy: 0.1)
+        XCTAssertEqual(parsedValue("Hematocrit 0.42 L/L", "hematocrit") ?? 0, 42, accuracy: 0.1)
+        XCTAssertEqual(parsedValue("CRP 1.2 mg/dL", "crp") ?? 0, 12, accuracy: 0.01)
+        XCTAssertEqual(parsedValue("WBC 6.4 x10^9/L", "wbc") ?? 0, 6.4, accuracy: 0.01)
+        XCTAssertEqual(parsedValue("Glucose 5.5 3.9-5.5 mmol/L", "glucose_fasting") ?? 0, 99.1, accuracy: 0.5)
+        XCTAssertNil(parsedValue("Vitamin D 60 mg/dL", "vitamin_d"))
+        XCTAssertNil(parsedValue("LDL Cholesterol 3.2", "ldl"))
+    }
+
+    func testParserHandlesThousandsSeparators() {
+        XCTAssertEqual(parsedValue("Vitamin B12 1,200 pg/mL", "vitamin_b12") ?? 0, 1200, accuracy: 0.1)
+        XCTAssertEqual(parsedValue("TSH 2,345 uIU/mL", "tsh") ?? 0, 2.345, accuracy: 0.001)
+    }
+
+    func testParserSkipsDifferentTestsWithSimilarNames() {
+        let lines = [
+            "Non-HDL Cholesterol 136 mg/dL", "Cholesterol/HDL Ratio 3.3", "Direct Bilirubin 0.1 mg/dL",
+            "Total Iron Binding Capacity 320 ug/dL", "Mean Corpuscular Hemoglobin 29.5 pg", "Urine Glucose 15 mg/dL"
+        ]
+        for line in lines {
+            XCTAssertTrue(LabReportParser.parse(rawText: line).isEmpty, "Wrongly matched: \(line)")
+        }
+    }
+
+    func testTableCellsAreRejoinedIntoRows() {
+        func piece(_ text: String, x: Double, y: Double) -> OCRTextPiece {
+            OCRTextPiece(text: text, box: CGRect(x: x, y: y, width: 0.1, height: 0.02))
+        }
+        let text = LabReportParser.assembleRows(from: [
+            piece("Hemoglobin", x: 0.1, y: 0.80), piece("Glucose", x: 0.1, y: 0.75),
+            piece("14.2", x: 0.4, y: 0.803), piece("96", x: 0.4, y: 0.748),
+            piece("g/dL", x: 0.6, y: 0.799), piece("mg/dL", x: 0.6, y: 0.751)
+        ])
+        XCTAssertEqual(text, "Hemoglobin  14.2  g/dL\nGlucose  96  mg/dL")
+        XCTAssertEqual(LabReportParser.parse(rawText: text).map(\.value), [14.2, 96])
+    }
+
+    func testDifferenceTextFollowsSelectedUnits() throws {
+        let vitD = try XCTUnwrap(BiomarkerDatabase.shared.biomarker(id: "vitamin_d"))
+        let eval = RangeEvaluator.evaluate(value: 20, for: vitD, sex: .unspecified, unitSystem: .si)
+        XCTAssertEqual(eval.deltaDescription, "25.0 nmol/L below lower limit")
+    }
+
+    func testTiltedDenseTableKeepsValuesInTheirOwnRows() {
+        for tilt in [-0.04, -0.02, 0.02, 0.04] {
+            var pieces: [OCRTextPiece] = []
+            for row in 0..<40 {
+                for (x, width, text) in [(0.05, 0.3, "Name\(row)"), (0.55, 0.04, "V\(row)"), (0.7, 0.05, "U\(row)")] {
+                    let midY = 0.9 - Double(row) * 0.02 + tilt * (x + width / 2)
+                    pieces.append(OCRTextPiece(
+                        text: text,
+                        box: CGRect(x: x, y: midY - 0.007, width: width, height: 0.014),
+                        // Vision reports short cells as perfectly level.
+                        slope: width > 0.1 ? tilt * 0.9 : 0
+                    ))
+                }
+            }
+            let expected = (0..<40).map { "Name\($0)  V\($0)  U\($0)" }.joined(separator: "\n")
+            XCTAssertEqual(LabReportParser.assembleRows(from: pieces), expected, "tilt \(tilt)")
+        }
+    }
+
+    func testParserKeepsDirectLDLAndMicroSignUnits() {
+        XCTAssertEqual(parsedValue("LDL Direct 110 mg/dL", "ldl") ?? 0, 110, accuracy: 0.1)
+        XCTAssertEqual(parsedValue("Creatinine 97 \u{00B5}mol/L", "creatinine") ?? 0, 1.10, accuracy: 0.01)
+        XCTAssertEqual(parsedValue("Ferritin 62 \u{03BC}g/L", "ferritin") ?? 0, 62, accuracy: 0.1)
+        XCTAssertEqual(parsedValue("WBC 6.2 10^3/\u{00B5}L", "wbc") ?? 0, 6.2, accuracy: 0.01)
+        XCTAssertNil(parsedValue("Estimated Average Glucose 108 mg/dL", "glucose_fasting"))
+        XCTAssertNil(parsedValue("Bilirubin, Direct 0.1 mg/dL", "bilirubin_total"))
     }
 }

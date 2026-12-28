@@ -49,7 +49,7 @@ struct ManualEntryView: View {
 
                 if let marker = selectedBiomarker, let val = parsedValue {
                     let canonical = marker.convert(value: val, from: store.unitSystem, to: .conventional)
-                    let eval = RangeEvaluator.evaluate(value: canonical, for: marker, sex: store.biologicalSex)
+                    let eval = RangeEvaluator.evaluate(value: canonical, for: marker, sex: store.biologicalSex, unitSystem: store.unitSystem)
                     Section("Live Preview") {
                         HStack {
                             StatusBadge(status: eval.status)
